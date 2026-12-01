@@ -19,6 +19,10 @@ services:
       SITE_URL: ${SITE_URL:?Defina SITE_URL no .env.production}
     expose:
       - '3000' # só acessível pela rede interna; quem fica exposto é o Caddy
+    networks:
+      default:
+        aliases:
+          - portfolio-web # nome usado pelo Caddy (único, não colide com o "web" do agendamento)
     read_only: true
     tmpfs:
       - /tmp

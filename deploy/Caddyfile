@@ -3,7 +3,8 @@
 
 {$DOMAIN} {
 	encode zstd gzip
-	reverse_proxy web:3000
+	# Alias exclusivo: "web" é ambíguo na rede "edge" (o agendamento também tem um serviço "web")
+	reverse_proxy portfolio-web:3000
 
 	log {
 		output stdout
