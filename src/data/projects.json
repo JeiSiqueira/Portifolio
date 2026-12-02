@@ -18,7 +18,7 @@
     "tags": ["C#", ".NET 10", "ASP.NET Core", "React", "TypeScript", "MySQL", "Entity Framework Core", "JWT", "ClosedXML"],
     "cover": "",
     "gallery": [],
-    "links": { "demo": "", "repo": "" }
+    "links": { "demo": "https://controlefinanceiro.jeimilimendes.com.br/", "repo": "" }
   },
   {
     "slug": "agendamento-salao",
