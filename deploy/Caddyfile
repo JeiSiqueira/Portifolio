@@ -28,3 +28,15 @@ agendamento.{$DOMAIN} {
 	encode zstd gzip
 	reverse_proxy agendamento-web:8080
 }
+
+# Controle Financeiro (outro projeto Docker, em ~/controlefinanceiro).
+# Os containers entram na rede externa "edge" com estes aliases.
+api-controlefinanceiro.{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy controlefinanceiro-api:8080
+}
+
+controlefinanceiro.{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy controlefinanceiro-web:8080
+}
