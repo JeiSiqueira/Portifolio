@@ -39,7 +39,7 @@
     "tags": ["C#", ".NET 8", "ASP.NET Core", "React", "TypeScript", "Vite", "MySQL", "Entity Framework Core", "BCrypt"],
     "cover": "",
     "gallery": [],
-    "links": { "demo": "", "repo": "" }
+    "links": { "demo": "https://agendamento.jeimilimendes.com.br/", "repo": "" }
   },
   {
     "slug": "voz-e-protecao",
