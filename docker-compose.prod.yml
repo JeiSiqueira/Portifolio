@@ -54,7 +54,9 @@ services:
     environment:
       DOMAIN: ${DOMAIN:?Defina DOMAIN no .env.production}
     volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Monta a PASTA (não o arquivo): o deploy substitui o Caddyfile e, com bind
+      # mount de arquivo único, o container continuaria vendo a versão antiga.
+      - ./deploy:/etc/caddy:ro
       - caddy_data:/data # certificados TLS (não apagar!)
       - caddy_config:/config
     networks:
