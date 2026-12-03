@@ -12,13 +12,33 @@
 
 <section class="hero">
   <div class="container hero__inner">
-    <p class="eyebrow"><%= profile.role %></p>
-    <h1 class="hero__title"><%= profile.name %></h1>
-    <p class="hero__lead"><%= profile.headline %></p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="/projetos">Ver projetos</a>
-      <a class="btn btn--ghost" href="/contato">Fale comigo</a>
+    <div class="hero__text">
+      <% if (profile.availability) { %>
+        <p class="badge-status"><span class="badge-status__dot" aria-hidden="true"></span><%= profile.availability %></p>
+      <% } %>
+      <p class="eyebrow"><%= profile.role %></p>
+      <h1 class="hero__title"><%= profile.name %></h1>
+      <p class="hero__lead"><%= profile.headline %></p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/projetos">Ver projetos</a>
+        <% if (profile.cv) { %>
+          <a class="btn btn--ghost" href="<%= profile.cv %>" download>Baixar currículo (PDF)</a>
+        <% } else { %>
+          <a class="btn btn--ghost" href="/contato">Fale comigo</a>
+        <% } %>
+      </div>
+      <p class="hero__meta">
+        <%= profile.location %><% if (profile.workMode) { %> · <%= profile.workMode %><% } %>
+        · <a href="<%= profile.social.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        · <a href="<%= profile.social.github %>" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
     </div>
+    <% if (profile.photo) { %>
+      <picture class="hero__photo">
+        <source srcset="<%= profile.photo %>" type="image/webp">
+        <img src="<%= profile.photoFallback || profile.photo %>" alt="Foto de <%= profile.name %>, sorrindo" width="560" height="744" fetchpriority="high">
+      </picture>
+    <% } %>
   </div>
 </section>
 
@@ -35,6 +55,23 @@
     </div>
   </div>
 </section>
+
+<% if (profile.highlights && profile.highlights.length) { %>
+<section class="section" aria-labelledby="titulo-stack">
+  <div class="container">
+    <h2 id="titulo-stack" class="section__title">Do código à produção</h2>
+    <p class="section__lead">Meus projetos são aplicações completas e estão no ar: da API ao deploy automatizado.</p>
+    <ul class="strengths">
+      <% profile.highlights.forEach((item) => { %>
+        <li class="strength reveal">
+          <h3 class="strength__title"><%= item.title %></h3>
+          <p><%= item.text %></p>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+<% } %>
 
 <section class="section section--alt" aria-labelledby="titulo-diferencial">
   <div class="container">

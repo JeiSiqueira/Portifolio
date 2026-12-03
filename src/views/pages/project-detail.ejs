@@ -19,7 +19,10 @@
             <a class="btn btn--primary" href="<%= project.links.demo %>" target="_blank" rel="noopener noreferrer">Ver online <span class="sr-only">(abre em nova aba)</span><span aria-hidden="true">↗</span></a>
           <% } %>
           <% if (project.links.repo) { %>
-            <a class="btn btn--ghost" href="<%= project.links.repo %>" target="_blank" rel="noopener noreferrer">Código no GitHub <span class="sr-only">(abre em nova aba)</span><span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="<%= project.links.repo %>" target="_blank" rel="noopener noreferrer"><%= project.links.repoFront ? 'Código do back-end' : 'Código no GitHub' %> <span class="sr-only">(abre em nova aba)</span><span aria-hidden="true">↗</span></a>
+          <% } %>
+          <% if (project.links.repoFront) { %>
+            <a class="btn btn--ghost" href="<%= project.links.repoFront %>" target="_blank" rel="noopener noreferrer">Código do front-end <span class="sr-only">(abre em nova aba)</span><span aria-hidden="true">↗</span></a>
           <% } %>
         </div>
       <% } %>
