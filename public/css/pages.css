@@ -73,7 +73,7 @@
 
 @media (min-width: 768px) {
   .about {
-    grid-template-columns: minmax(0, 820px);
+    grid-template-columns: 280px 1fr;
     align-items: start;
     gap: var(--space-12);
   }
@@ -333,32 +333,7 @@
   margin-bottom: var(--space-4);
 }
 
-/* Hero: foto pequena ao lado do nome e selo de disponibilidade */
-.hero__name {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  margin-bottom: var(--space-6);
-}
-
-.hero__name .hero__title {
-  margin-bottom: 0;
-}
-
-.hero__photo {
-  flex-shrink: 0;
-}
-
-.hero__photo img {
-  width: clamp(72px, 12vw, 112px);
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 50%;
-  border: 3px solid var(--color-surface);
-  box-shadow: var(--shadow);
-}
-
+/* Selo de disponibilidade */
 .badge-status {
   display: inline-flex;
   align-items: center;
