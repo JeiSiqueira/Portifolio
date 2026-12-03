@@ -44,18 +44,23 @@
   {
     "slug": "voz-e-protecao",
     "title": "Voz e Proteção",
-    "year": 2024,
+    "year": 2025,
     "type": "Acadêmico",
     "featured": true,
-    "summary": "Projeto acadêmico voltado aos direitos humanos, desenvolvido em equipe.",
-    "problem": "A completar: qual problema o projeto resolve e para quem.",
-    "role": "A completar: minha participação na equipe.",
-    "solution": ["A completar: principais funcionalidades"],
-    "challenges": "A completar: um desafio e como ele foi resolvido.",
-    "result": "A completar: o que o projeto entrega.",
-    "tags": ["HTML5", "CSS3", "Google Fonts"],
+    "summary": "Página de acolhimento e orientação para mulheres em situação de violência doméstica, criada como projeto de extensão universitária.",
+    "problem": "Mulheres em situação de violência doméstica nem sempre reconhecem as formas de violência nem sabem onde buscar ajuda, e precisam acessar essas informações com segurança.",
+    "role": "Projeto de extensão desenvolvido individualmente no curso de Análise e Desenvolvimento de Sistemas da UniBrasil, em novembro de 2025: conteúdo, layout e código.",
+    "solution": [
+      "Explicação das formas de violência doméstica: física, psicológica, sexual, patrimonial e moral",
+      "Canais de apoio com ligação direta para o 180 e o 190 pelo celular",
+      "Botão de saída rápida (também pela tecla Esc) que troca a página por um site neutro",
+      "Layout adaptado para celular"
+    ],
+    "challenges": "Pensar na segurança de quem acessa a página: o botão de saída rápida substitui o site por uma busca neutra sem deixá-lo no botão Voltar do navegador, e a página não informa a outros sites de onde a pessoa veio.",
+    "result": "Página publicada e acessível no computador e no celular, com acesso direto à Central de Atendimento à Mulher (180).",
+    "tags": ["HTML5", "CSS3", "JavaScript", "Google Fonts", "Docker"],
     "cover": "",
     "gallery": [],
-    "links": { "demo": "", "repo": "" }
+    "links": { "demo": "https://vozeprotecao.jeimilimendes.com.br/", "repo": "https://github.com/JeiSiqueira/Voz-Protecao" }
   }
 ]

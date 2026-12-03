@@ -40,3 +40,10 @@ controlefinanceiro.{$DOMAIN} {
 	encode zstd gzip
 	reverse_proxy controlefinanceiro-web:8080
 }
+
+# Voz & Proteção (site estático, outro projeto Docker, em ~/vozeprotecao).
+# O container entra na rede externa "edge" com este alias.
+vozeprotecao.{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy vozeprotecao-web:8080
+}
