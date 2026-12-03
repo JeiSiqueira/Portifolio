@@ -17,15 +17,7 @@
         <p class="badge-status"><span class="badge-status__dot" aria-hidden="true"></span><%= profile.availability %></p>
       <% } %>
       <p class="eyebrow"><%= profile.role %></p>
-      <div class="hero__name">
-        <% if (profile.photo) { %>
-          <picture class="hero__photo">
-            <source srcset="<%= profile.photo %>" type="image/webp">
-            <img src="<%= profile.photoFallback || profile.photo %>" alt="Foto de <%= profile.name %>, sorrindo" width="560" height="744" fetchpriority="high">
-          </picture>
-        <% } %>
-        <h1 class="hero__title"><%= profile.name %></h1>
-      </div>
+      <h1 class="hero__title"><%= profile.name %></h1>
       <p class="hero__lead"><%= profile.headline %></p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="/projetos">Ver projetos</a>
