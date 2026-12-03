@@ -17,7 +17,15 @@
         <p class="badge-status"><span class="badge-status__dot" aria-hidden="true"></span><%= profile.availability %></p>
       <% } %>
       <p class="eyebrow"><%= profile.role %></p>
-      <h1 class="hero__title"><%= profile.name %></h1>
+      <div class="hero__name">
+        <% if (profile.photo) { %>
+          <picture class="hero__photo">
+            <source srcset="<%= profile.photo %>" type="image/webp">
+            <img src="<%= profile.photoFallback || profile.photo %>" alt="Foto de <%= profile.name %>, sorrindo" width="560" height="744" fetchpriority="high">
+          </picture>
+        <% } %>
+        <h1 class="hero__title"><%= profile.name %></h1>
+      </div>
       <p class="hero__lead"><%= profile.headline %></p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="/projetos">Ver projetos</a>
@@ -27,18 +35,7 @@
           <a class="btn btn--ghost" href="/contato">Fale comigo</a>
         <% } %>
       </div>
-      <p class="hero__meta">
-        <%= profile.location %><% if (profile.workMode) { %> · <%= profile.workMode %><% } %>
-        · <a href="<%= profile.social.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        · <a href="<%= profile.social.github %>" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </p>
     </div>
-    <% if (profile.photo) { %>
-      <picture class="hero__photo">
-        <source srcset="<%= profile.photo %>" type="image/webp">
-        <img src="<%= profile.photoFallback || profile.photo %>" alt="Foto de <%= profile.name %>, sorrindo" width="560" height="744" fetchpriority="high">
-      </picture>
-    <% } %>
   </div>
 </section>
 

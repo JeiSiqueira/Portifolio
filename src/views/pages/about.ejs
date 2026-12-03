@@ -2,17 +2,6 @@
 
 <section class="section">
   <div class="container about">
-    <div class="about__photo">
-      <% if (profile.photo) { %>
-        <%# <picture>: o navegador usa o .webp (mais leve) e, se não suportar, o .jpg. %>
-        <picture>
-          <source srcset="<%= profile.photo %>" type="image/webp">
-          <img src="<%= profile.photoFallback || profile.photo %>" alt="Foto de <%= profile.name %>, sorrindo" width="560" height="744" fetchpriority="high">
-        </picture>
-      <% } else { %>
-        <span class="about__placeholder" aria-hidden="true"><%= profile.name.split(' ').map(w => w[0]).join('') %></span>
-      <% } %>
-    </div>
     <div class="about__intro">
       <p class="eyebrow"><%= profile.role %> · <%= profile.location %></p>
       <% if (profile.availability) { %>
@@ -74,11 +63,6 @@
               <p class="timeline__title"><%= item.role %></p>
               <% if (item.company) { %><p class="timeline__sub"><%= item.company %></p><% } %>
               <% if (item.description) { %><p><%= item.description %></p><% } %>
-              <% if (item.tasks && item.tasks.length) { %>
-                <ul class="timeline__tasks">
-                  <% item.tasks.forEach((task) => { %><li><%= task %></li><% }) %>
-                </ul>
-              <% } %>
             </li>
           <% }) %>
         </ol>
