@@ -2,44 +2,103 @@
   {
     "slug": "controle-financeiro",
     "title": "Controle Financeiro",
-    "year": 2025,
+    "year": 2026,
     "type": "Pessoal",
     "featured": true,
-    "summary": "Sistema para organizar receitas e despesas, unindo minha experiência na área financeira à programação.",
+    "summary": "Aplicação full stack para organizar receitas e despesas, com relatórios e exportação para Excel. Une minha experiência na área financeira à programação.",
     "problem": "Controlar o dinheiro em planilhas soltas é trabalhoso e sujeito a erros, e fica difícil enxergar para onde os gastos estão indo.",
-    "role": "Projeto pessoal desenvolvido do início ao fim: levantamento das necessidades, modelagem dos dados, interface e regras de negócio.",
+    "role": "Desenvolvi sozinha, do início ao fim: modelagem do banco, API em .NET, interface em React e a publicação em produção numa VPS.",
     "solution": [
-      "Cadastro de receitas e despesas por categoria",
-      "Resumo do saldo do período",
-      "Visualização dos gastos por categoria"
+      "API REST em .NET 10 organizada em camadas (API, Application, Domain, Infrastructure e Shared), documentada com Swagger",
+      "Login com JWT: cada pessoa vê apenas as próprias transações e categorias",
+      "Cadastro, edição e filtro por mês de receitas e despesas, com categorias",
+      "Painel com o saldo e a movimentação mês a mês, e relatório por período com exportação para Excel (.xlsx) usando ClosedXML",
+      "Recuperação de senha por e-mail, com link de uso único que expira em 30 minutos",
+      "Banco MySQL com Entity Framework Core e Migrations aplicadas automaticamente na publicação"
     ],
-    "challenges": "A completar: um desafio técnico e como ele foi resolvido.",
-    "result": "A completar: o que o projeto entrega hoje.",
-    "tags": ["C#", ".NET 10", "ASP.NET Core", "React", "TypeScript", "MySQL", "Entity Framework Core", "JWT", "ClosedXML"],
-    "cover": "",
-    "gallery": [],
-    "links": { "demo": "https://controlefinanceiro.jeimilimendes.com.br/", "repo": "" }
+    "challenges": "Implementar a recuperação de senha com segurança. O link enviado por e-mail guarda no banco apenas o hash do token, vale por 30 minutos e só pode ser usado uma vez. A resposta é a mesma para e-mails cadastrados ou não, para que ninguém descubra quem tem conta, e há limite de tentativas por IP. Na publicação, montei o deploy com Docker e GitHub Actions e um backup diário automático do banco.",
+    "result": "Sistema no ar em domínio próprio com HTTPS. Cada alteração enviada ao GitHub é testada, empacotada em Docker e publicada automaticamente na VPS.",
+    "tags": [
+      "C#",
+      ".NET 10",
+      "ASP.NET Core",
+      "React",
+      "TypeScript",
+      "MySQL",
+      "Entity Framework Core",
+      "JWT",
+      "ClosedXML",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "cover": "/img/projetos/controle-financeiro-login.webp",
+    "gallery": [
+      {
+        "src": "/img/projetos/controle-financeiro-painel.webp",
+        "alt": "Painel com receitas, despesas, saldo e gráfico da movimentação mensal",
+        "caption": "Painel: saldo e movimentação mês a mês"
+      },
+      {
+        "src": "/img/projetos/controle-financeiro-transacoes.webp",
+        "alt": "Lista de transações com descrição, categoria, data, tipo e valor",
+        "caption": "Transações com filtro por mês"
+      }
+    ],
+    "links": {
+      "demo": "https://controlefinanceiro.jeimilimendes.com.br/",
+      "repo": "https://github.com/JeiSiqueira/Controle_Financeiro",
+      "repoFront": "https://github.com/JeiSiqueira/Controle_Financeiro-Frontend"
+    }
   },
   {
     "slug": "agendamento-salao",
     "title": "Agendamento de Salão de Beleza",
-    "year": 2025,
+    "year": 2026,
     "type": "Pessoal",
     "featured": true,
-    "summary": "Sistema de agendamento pensado para facilitar a rotina de quem atende clientes.",
+    "summary": "Sistema para clientes agendarem serviços de um salão de beleza, escolhendo serviço, profissional e horário, sem conflitos na agenda.",
     "problem": "Agendar por mensagem ou caderno gera conflitos de horário, esquecimentos e retrabalho para o salão e para a cliente.",
-    "role": "Projeto pessoal: definição das funcionalidades, interface e lógica de agendamento.",
+    "role": "Desenvolvi sozinha a API em .NET, a interface em React e a publicação em produção numa VPS.",
     "solution": [
-      "Escolha de serviço, data e horário",
-      "Bloqueio de horários já ocupados",
-      "Lista de agendamentos do dia"
+      "API REST em .NET 8 organizada em camadas (Controllers, Services e Repositories), com DTOs e documentação no Swagger e no Postman",
+      "Perfis de acesso com JWT: a cliente gerencia os próprios horários e a administração mantém serviços e profissionais",
+      "Agendar, remarcar e cancelar, com bloqueio de datas passadas e de horários já ocupados",
+      "Senhas com hash BCrypt, limite de tentativas no login e recuperação de senha por link no e-mail",
+      "Datas gravadas em UTC e exibidas no fuso de quem usa"
     ],
-    "challenges": "A completar: um desafio técnico e como ele foi resolvido.",
-    "result": "A completar: o que o projeto entrega hoje.",
-    "tags": ["C#", ".NET 8", "ASP.NET Core", "React", "TypeScript", "Vite", "MySQL", "Entity Framework Core", "BCrypt"],
-    "cover": "",
-    "gallery": [],
-    "links": { "demo": "https://agendamento.jeimilimendes.com.br/", "repo": "" }
+    "challenges": "Impedir que dois clientes reservem o mesmo horário. A API verifica se o profissional já tem atendimento no intervalo, considerando a duração de cada serviço, e faz a verificação e a gravação numa transação Serializable, para que dois pedidos simultâneos não passem ao mesmo tempo.",
+    "result": "Sistema no ar em domínio próprio com HTTPS e deploy automatizado com Docker e GitHub Actions.",
+    "tags": [
+      "C#",
+      ".NET 8",
+      "ASP.NET Core",
+      "React",
+      "TypeScript",
+      "Vite",
+      "MySQL",
+      "Entity Framework Core",
+      "JWT",
+      "BCrypt",
+      "Docker"
+    ],
+    "cover": "/img/projetos/agendamento-lista.webp",
+    "gallery": [
+      {
+        "src": "/img/projetos/agendamento-painel.webp",
+        "alt": "Painel da cliente mostrando o próximo horário marcado",
+        "caption": "Painel com o próximo horário"
+      },
+      {
+        "src": "/img/projetos/agendamento-lista.webp",
+        "alt": "Lista de agendamentos com serviço, data, profissional e status",
+        "caption": "Agendamentos: remarcar e cancelar"
+      }
+    ],
+    "links": {
+      "demo": "https://agendamento.jeimilimendes.com.br/",
+      "repo": "https://github.com/JeiSiqueira/minhaapi-agendamentos",
+      "repoFront": "https://github.com/JeiSiqueira/minhaapp-agendamentos"
+    }
   },
   {
     "slug": "voz-e-protecao",
@@ -58,9 +117,18 @@
     ],
     "challenges": "Pensar na segurança de quem acessa a página: o botão de saída rápida substitui o site por uma busca neutra sem deixá-lo no botão Voltar do navegador, e a página não informa a outros sites de onde a pessoa veio.",
     "result": "Página publicada e acessível no computador e no celular, com acesso direto à Central de Atendimento à Mulher (180).",
-    "tags": ["HTML5", "CSS3", "JavaScript", "Google Fonts", "Docker"],
-    "cover": "",
+    "tags": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Google Fonts",
+      "Docker"
+    ],
+    "cover": "/img/projetos/voz-e-protecao.webp",
     "gallery": [],
-    "links": { "demo": "https://vozeprotecao.jeimilimendes.com.br/", "repo": "https://github.com/JeiSiqueira/Voz-Protecao" }
+    "links": {
+      "demo": "https://vozeprotecao.jeimilimendes.com.br/",
+      "repo": "https://github.com/JeiSiqueira/Voz-Protecao"
+    }
   }
 ]

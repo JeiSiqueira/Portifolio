@@ -332,3 +332,80 @@
   color: var(--color-primary);
   margin-bottom: var(--space-4);
 }
+
+/* Hero com foto, selo de disponibilidade e localização */
+.hero__inner {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr 300px;
+    gap: var(--space-16);
+  }
+}
+
+.hero__photo img {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 899px) {
+  .hero__photo {
+    order: -1;
+  }
+
+  .hero__photo img {
+    max-width: 160px;
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+}
+
+.hero__meta {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hero__meta a {
+  color: var(--color-primary);
+}
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border-radius: var(--radius-pill);
+}
+
+.badge-status__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+ul.timeline__tasks {
+  margin-top: var(--space-2);
+  padding-left: 1.1rem;
+  color: var(--color-muted);
+  list-style: disc;
+}
+
+.timeline__tasks li + li {
+  margin-top: var(--space-1);
+}

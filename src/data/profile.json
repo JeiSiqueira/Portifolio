@@ -1,13 +1,13 @@
 {
   "name": "Jeimili Mendes",
   "role": "Desenvolvedora Full Stack",
-  "location": "Brasil",
+  "location": "Pinhais/PR",
   "email": "jeisiqueira7@gmail.com",
   "headline": "Desenvolvedora Full Stack em transição de carreira, unindo 7 anos de experiência na área financeira à tecnologia para criar soluções que resolvem problemas reais.",
   "photo": "/img/foto-jeimili.webp",
   "photoFallback": "/img/foto-jeimili.jpg",
   "cv": "",
-  "ogImage": "",
+  "ogImage": "/img/og-image.png",
   "summary": [
     "Sou Jeimili Mendes, desenvolvedora Full Stack, e trago para a tecnologia algo que vai além do código: a experiência de quem passou 7 anos resolvendo problemas reais na área financeira.",
     "Sou graduada em Administração, pós-graduada em Gestão Financeira e estou concluindo o curso de Análise e Desenvolvimento de Sistemas. Escolhi a transição de carreira com planejamento e dedicação, e levo para o desenvolvimento de software as mesmas qualidades que me acompanharam até aqui: organização, responsabilidade com prazos, atenção aos detalhes e uma visão de negócio que me faz entender o problema antes de propor a solução.",
@@ -30,27 +30,139 @@
     }
   ],
   "skills": [
-    { "group": "Front-end", "items": ["React", "TypeScript", "JavaScript", "HTML5", "CSS3", "EJS"] },
-    { "group": "Back-end", "items": ["C#", ".NET", "ASP.NET Core", "APIs REST", "Node.js", "Express"] },
-    { "group": "Banco de dados", "items": ["MySQL", "Entity Framework Core"] },
-    { "group": "Segurança", "items": ["JWT", "BCrypt"] },
-    { "group": "Ferramentas", "items": ["Git", "GitHub", "Vite", "ClosedXML", "VS Code", "npm"] }
+    {
+      "group": "Front-end",
+      "items": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Vite",
+        "HTML5",
+        "CSS3",
+        "EJS"
+      ]
+    },
+    {
+      "group": "Back-end",
+      "items": [
+        "C#",
+        ".NET 8 e 10",
+        "ASP.NET Core",
+        "APIs REST",
+        "Swagger",
+        "Node.js",
+        "Express"
+      ]
+    },
+    {
+      "group": "Banco de dados",
+      "items": [
+        "MySQL",
+        "SQL",
+        "Entity Framework Core",
+        "Migrations",
+        "Modelagem relacional"
+      ]
+    },
+    {
+      "group": "Segurança",
+      "items": [
+        "JWT",
+        "BCrypt",
+        "Rate limiting"
+      ]
+    },
+    {
+      "group": "Deploy e DevOps",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "GitHub Actions",
+        "Linux (VPS)",
+        "Nginx",
+        "Caddy"
+      ]
+    },
+    {
+      "group": "Ferramentas",
+      "items": [
+        "Git",
+        "GitHub",
+        "Postman",
+        "Visual Studio",
+        "VS Code",
+        "ClosedXML"
+      ]
+    },
+    {
+      "group": "Gestão (ERP)",
+      "items": [
+        "Protheus (TOTVS)",
+        "Viasoft",
+        "Excel"
+      ]
+    }
   ],
   "experience": [
     {
       "period": "7 anos",
       "role": "Profissional da área financeira",
       "company": "",
-      "description": "Rotinas financeiras, análise de dados e resolução de problemas do dia a dia de negócio."
+      "description": "Rotinas de contas a pagar, conciliação e relatórios em ERP e Excel.",
+      "tasks": [
+        "Contas a pagar, pagamentos a fornecedores e levantamento de duplicatas a vencer",
+        "Inclusão de folha e adiantamento salarial, remessas e pagamentos via banco",
+        "Conciliação entre Excel e ERP, controle de baixas e monitoramento via DDA",
+        "Lançamento e controle de documentos no ERP (Protheus/TOTVS e Viasoft)",
+        "Fluxo de caixa e relatórios financeiros no Excel (SOMASES, PROCV, CONT.SES)",
+        "Rateio de DARF e emissão de guias GNRE"
+      ]
     }
   ],
   "education": [
-    { "period": "02/2025 – 12/2026", "title": "Análise e Desenvolvimento de Sistemas", "institution": "" },
-    { "period": "", "title": "Pós-graduação em Gestão Financeira", "institution": "" },
-    { "period": "", "title": "Graduação em Administração", "institution": "" }
+    {
+      "period": "02/2025 – 12/2026",
+      "title": "Análise e Desenvolvimento de Sistemas",
+      "institution": "UniBrasil · Curitiba, PR"
+    },
+    {
+      "period": "01/2023 – 12/2023",
+      "title": "Pós-graduação em Gestão Financeira",
+      "institution": "PUCPR · Curitiba, PR"
+    },
+    {
+      "period": "02/2019 – 12/2022",
+      "title": "Bacharelado em Administração",
+      "institution": "UniBrasil · Curitiba, PR"
+    },
+    {
+      "period": "07/2017 – 07/2019",
+      "title": "Técnico em Auxiliar Administrativo",
+      "institution": "Fundação Weiss Scarpa · Pinhais, PR"
+    }
   ],
   "social": {
     "github": "https://github.com/JeiSiqueira",
     "linkedin": "https://www.linkedin.com/in/jeimili-siqueira/"
-  }
+  },
+  "availability": "Disponível para vagas Júnior ou Trainee",
+  "workMode": "Curitiba e região · presencial, híbrido ou remoto",
+  "highlights": [
+    {
+      "title": "Back-end",
+      "text": "APIs REST em C# e .NET com arquitetura em camadas, Entity Framework Core e documentação no Swagger."
+    },
+    {
+      "title": "Front-end",
+      "text": "Interfaces em React e TypeScript, responsivas, consumindo as APIs com validação de formulários."
+    },
+    {
+      "title": "Segurança",
+      "text": "Login com JWT, senhas com BCrypt, limite de tentativas e recuperação de senha por e-mail."
+    },
+    {
+      "title": "Deploy",
+      "text": "Sistemas no ar numa VPS com Docker, HTTPS e publicação automática pelo GitHub Actions, com backup diário do banco."
+    }
+  ]
 }
