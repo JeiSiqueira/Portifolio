@@ -73,7 +73,7 @@
 
 @media (min-width: 768px) {
   .about {
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: minmax(0, 820px);
     align-items: start;
     gap: var(--space-12);
   }
@@ -333,50 +333,30 @@
   margin-bottom: var(--space-4);
 }
 
-/* Hero com foto, selo de disponibilidade e localização */
-.hero__inner {
-  display: grid;
-  gap: var(--space-8);
+/* Hero: foto pequena ao lado do nome e selo de disponibilidade */
+.hero__name {
+  display: flex;
   align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
 }
 
-@media (min-width: 900px) {
-  .hero__inner {
-    grid-template-columns: 1fr 300px;
-    gap: var(--space-16);
-  }
+.hero__name .hero__title {
+  margin-bottom: 0;
+}
+
+.hero__photo {
+  flex-shrink: 0;
 }
 
 .hero__photo img {
-  width: 100%;
-  max-width: 300px;
-  aspect-ratio: 4 / 5;
+  width: clamp(72px, 12vw, 112px);
+  aspect-ratio: 1;
   object-fit: cover;
   object-position: top;
-  border-radius: var(--radius);
+  border-radius: 50%;
+  border: 3px solid var(--color-surface);
   box-shadow: var(--shadow);
-}
-
-@media (max-width: 899px) {
-  .hero__photo {
-    order: -1;
-  }
-
-  .hero__photo img {
-    max-width: 160px;
-    border-radius: 50%;
-    aspect-ratio: 1;
-  }
-}
-
-.hero__meta {
-  margin-top: var(--space-6);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.hero__meta a {
-  color: var(--color-primary);
 }
 
 .badge-status {
@@ -399,13 +379,3 @@
   background: currentColor;
 }
 
-ul.timeline__tasks {
-  margin-top: var(--space-2);
-  padding-left: 1.1rem;
-  color: var(--color-muted);
-  list-style: disc;
-}
-
-.timeline__tasks li + li {
-  margin-top: var(--space-1);
-}
