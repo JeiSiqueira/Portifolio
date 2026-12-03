@@ -17,7 +17,8 @@
       <h1 class="page-title">Sobre mim</h1>
       <div class="prose">
         <% profile.summary.forEach((paragraph) => { %>
-          <p><%= paragraph %></p>
+          <%# Trechos entre ** viram negrito; o texto continua escapado. %>
+          <p><% paragraph.split('**').forEach((part, i) => { %><% if (i % 2) { %><strong><%= part %></strong><% } else { %><%= part %><% } %><% }) %></p>
         <% }) %>
       </div>
       <div class="hero__actions">
